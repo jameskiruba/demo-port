@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tailwind Animation & Transition</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom animation config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          animation: {
+            bounceSlow: 'bounce 2s infinite',
+            fadeIn: 'fadeIn 1.5s ease-in-out',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+          },
+        },
+      },
+    }
+  </script>
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+  <div class="space-y-8 text-center">
+
+    <!-- 🔹 Transition Button -->
+    <button
+      class="px-6 py-3 bg-blue-600 text-white rounded-lg
+             transition-all duration-500 ease-in-out
+             hover:bg-blue-800 hover:scale-110 hover:shadow-xl">
+      Hover Me
+    </button>
+
+    <!-- 🔹 Card Animation -->
+    <div
+      class="w-64 p-6 bg-white rounded-xl shadow-lg
+             transform transition duration-700 ease-in-out
+             hover:-translate-y-4 hover:rotate-3">
+      <h2 class="text-xl font-bold mb-2">Animated Card</h2>
+      <p class="text-gray-600">
+        Smooth move, rotate & shadow
+      </p>
+    </div>
+
+    <!-- 🔹 Opacity + Scale Transition -->
+    <div
+      class="w-64 p-6 bg-purple-500 text-white rounded-xl
+             opacity-80 scale-95
+             transition-all duration-700
+             hover:opacity-100 hover:scale-105">
+      Opacity & Scale Transition
+    </div>
+
+    <!-- 🔹 Built-in Animation -->
+    <div class="text-3xl font-bold text-green-600 animate-bounceSlow">
+      Tailwind Bounce
+    </div>
+
+    <!-- 🔹 Custom Fade In Animation -->
+    <div class="text-xl text-gray-800 animate-fadeIn">
+      Custom Fade In Animation
+    </div>
+
+  </div>
+
+</body>
+</html>
